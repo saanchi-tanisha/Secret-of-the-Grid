@@ -3,7 +3,7 @@
 Heyyy! **Secret of the Grid** is a 5-stage browser puzzle escape game where you break into a locked drive by solving a different mini-game in each vault. Every vault gives you a clue, and you have to carry all of them forward to crack the final safe at the end.
 
 **Play it live here:** http://saanchi-tanisha.github.io/Secret-of-the-Grid/
-
+**Link to experience it:** https://drive.google.com/file/d/122yjQTdoJgZwTGBBb8KzwpzDYYoalSfU/view?usp=sharing
 ## Screenshots
 - Vault 1 (Sliding Grid)
   <img width="1915" height="901" alt="Screenshot 2026-12-04 021051" src="https://github.com/user-attachments/assets/0854385f-a2e0-46c7-9efc-0368dc254bc9" />
