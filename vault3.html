@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARCHITECT_OS // VAULT 03</title>
+  <link rel="stylesheet" href="vault3.css">
+</head>
+<body>
+  <main class="chassis">
+    <header class="top-bar">
+      <div class="sys-id">SYS.03 // NEURAL_BUS_RECOVERY</div>
+      <div class="telemetry">
+        <span id="sector-status">SEC [0/3]</span>
+        <span class="divider">|</span>
+        <span id="bus-state">IDLE</span>
+      </div>
+    </header>
+
+    <div class="screen-wrap">
+      <div id="v3-log" class="terminal-log">
+        <p>[00:00.1] MOUNTING COLD_STORAGE_03... OK</p>
+        <p>[00:00.4] WARNING: PARITY DRIFT DETECTED. REPLICATE PULSE SEQUENCE.</p>
+      </div>
+    </div>
+
+    <div class="bus-label">
+      <span>BUS_A // MEMORY RELAYS</span>
+      <span>[KEYS 1–6 OR CLICK]</span>
+    </div>
+
+    <div class="node-grid">
+      <button class="mem-node" data-idx="0">
+        <span class="node-hex">0x01</span>
+        <span class="node-name">REL_ALPHA</span>
+        <span class="node-key">[1]</span>
+      </button>
+      <button class="mem-node" data-idx="1">
+        <span class="node-hex">0x02</span>
+        <span class="node-name">REL_BETA</span>
+        <span class="node-key">[2]</span>
+      </button>
+      <button class="mem-node" data-idx="2">
+        <span class="node-hex">0x03</span>
+        <span class="node-name">REL_GAMMA</span>
+        <span class="node-key">[3]</span>
+      </button>
+      <button class="mem-node" data-idx="3">
+        <span class="node-hex">0x04</span>
+        <span class="node-name">REL_DELTA</span>
+        <span class="node-key">[4]</span>
+      </button>
+      <button class="mem-node" data-idx="4">
+        <span class="node-hex">0x05</span>
+        <span class="node-name">REL_EPSILON</span>
+        <span class="node-key">[5]</span>
+      </button>
+      <button class="mem-node" data-idx="5">
+        <span class="node-hex">0x06</span>
+        <span class="node-name">REL_ZETA</span>
+        <span class="node-key">[6]</span>
+      </button>
+    </div>
+
+    <footer class="bottom-bar">
+      <button class="btn-ghost" onclick="window.location.href='index.html'">&lt;- ABORT</button>
+      <button id="v3-start" class="btn-primary">EXEC SYNC_ROUTINE</button>
+    </footer>
+  </main>
+
+  <script src="vault3.js"></script>
+</body>
+</html>
