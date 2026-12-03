@@ -8,6 +8,12 @@ Heyyy! **Secret of the Grid** is a 5-stage browser puzzle escape game where you 
 - Vault 1 (Sliding Grid)
   <img width="1915" height="901" alt="Screenshot 2026-12-04 021051" src="https://github.com/user-attachments/assets/0854385f-a2e0-46c7-9efc-0368dc254bc9" />
 
+-Vault 2(Forgotten Cipher)
+<img width="1901" height="912" alt="Screenshot 2026-12-04 021118" src="https://github.com/user-attachments/assets/70735b96-fc20-4975-b30e-dcc6da3fccf1" />
+
+-Vault 3(Neural Bus Recover)
+<img width="1917" height="912" alt="Screenshot 2026-12-04 021135" src="https://github.com/user-attachments/assets/b09168ae-94e0-42d7-8a0b-8189d5b63b36" />
+
 - Vault 4 (Ring Switches)
   <img width="1908" height="915" alt="Screenshot 2026-12-04 023024" src="https://github.com/user-attachments/assets/56ede97e-a41a-4600-a9de-ae143587a1fc" />
 
