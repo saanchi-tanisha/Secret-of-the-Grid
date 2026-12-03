@@ -8,8 +8,6 @@ let timerInterval = null;
 let gameFinished = false;
 let hintUsed = false;
 
-
-
 const terminalForm = document.getElementById("terminalForm");
 const commandInput = document.getElementById("commandInput");
 const terminalOutput = document.getElementById("terminalOutput");
@@ -277,22 +275,26 @@ function clearTerminal() {
 }
 
 function processCommand(command) {
+    const parts = command.trim().split(/\s+/);
+    const action = parts[0].toLowerCase();
+    const argument = parts.slice(1).join(" ");
+
+    if (action === "vault3" || action === "next") {
+        printToTerminal("REDIRECTING TO VAULT 03 // MEMORY CORE...", "cyan");
+        setTimeout(() => {
+            window.location.href = "vault3.html";
+        }, 800);
+        return;
+    }
 
     if (gameFinished) {
-
         printToTerminal(
             "SYSTEM LOCKED. RESTART THE VAULT.",
             "yellow"
         );
-
         return;
     }
 
-    const parts = command.trim().split(/\s+/);
-
-    const action = parts[0].toLowerCase();
-
-    const argument = parts.slice(1).join(" ");
 
     switch (action) {
 
@@ -331,6 +333,14 @@ function processCommand(command) {
                 `TIME: ${secondsLeft}s | ATTEMPTS: ${attemptsLeft}`,
                 "cyan"
             );
+            break;
+
+        case "vault3":
+        case "next":
+            printToTerminal("REDIRECTING TO VAULT 03 // MEMORY CORE...", "cyan");
+            setTimeout(() => {
+                window.location.href = "vault3.html";
+            }, 800);
             break;
 
         default:
@@ -408,10 +418,7 @@ function resetVault2() {
 restartBtn.addEventListener("click", resetVault2);
 
 nextVaultBtn.addEventListener("click", () => {
-
-    gameMessage.textContent =
-        "Vault 3 is ready to be connected to your game!";
-
+    window.location.href = "vault3.html";
 });
 
 updateTimer();

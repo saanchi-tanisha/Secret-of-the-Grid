@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYS.04 // RELAY_BREAKER</title>
+  <link rel="stylesheet" href="vault4.css" />
+</head>
+<body>
+  <main class="workstation">
+    <section class="panel-primary">
+      <header class="panel-header">
+        <div>
+          <div class="tag-amber">SYS.04 // MECHANICAL_RELAYS</div>
+          <h1>VAULT 04: THE GEARWORKS</h1>
+        </div>
+        <div class="header-actions">
+          <div class="cycle-counter">MOVES: <span id="move-count">00</span></div>
+          <button type="button" id="audio-toggle" class="os-btn">SFX: ON</button>
+        </div>
+      </header>
+
+      <p class="briefing">
+        &gt; COUPLED RELAY BUS DETECTED. FLIPPING ANY SWITCH INVERT-TOGGLES ITS
+        <strong>ADJACENT NEIGHBORS</strong>. SET ALL 6 BREAKERS TO <strong>ON</strong>.
+      </p>
+
+      <div id="breaker-rack" class="breaker-rack"></div>
+
+      <div class="torque-meta">
+        <span>BUS_ALIGNMENT</span>
+        <span id="torque-pct">0%</span>
+      </div>
+      <div class="torque-track">
+        <div id="torque-fill" class="torque-fill"></div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between;">
+        <button type="button" class="os-btn" onclick="window.location.href='index.html'">&lt;- ABORT</button>
+        <button type="button" id="reset-btn" class="os-btn">SCRAMBLE_BUS</button>
+      </div>
+
+      <div id="solve-banner" class="solve-banner hidden">
+        <p>BUS STABILIZED // KEY_FRAG_04: <strong>TORQUE-77</strong></p>
+        <a href="vault5.html" class="os-btn">NEXT: VAULT 05 -&gt;</a>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="sub-box">
+        <h2>RING_TOPOLOGY</h2>
+        <pre class="linkage-box">+-----------------------+
+
+| [SW_1]--[SW_2]--[SW_3]|
+|   |               |   |
+| [SW_6]--[SW_5]--[SW_4]|
++-----------------------+</pre>
+        <p class="diagram-note">&gt; CLOSED LOOP: SW_1 AND SW_6 ARE COUPLED.</p>
+      </div>
+
+      <div class="sub-box">
+        <h2>RELAY_LOG</h2>
+        <div id="sys-log" class="sys-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="vault4.js"></script>
+</body>
+</html>

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ARCHITECT_OS // VAULT 03</title>
-  <link rel="stylesheet" href="vault3.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault 3 - Neural Bus Recovery</title>
+  <link rel="stylesheet" href="vault3.css" />
+  <link href="https://googleapis.com" rel="stylesheet" />
 </head>
 <body>
   <main class="chassis">
@@ -30,32 +31,32 @@
     </div>
 
     <div class="node-grid">
-      <button class="mem-node" data-idx="0">
+      <button type="button" class="mem-node" data-idx="0">
         <span class="node-hex">0x01</span>
         <span class="node-name">REL_ALPHA</span>
         <span class="node-key">[1]</span>
       </button>
-      <button class="mem-node" data-idx="1">
+      <button type="button" class="mem-node" data-idx="1">
         <span class="node-hex">0x02</span>
         <span class="node-name">REL_BETA</span>
         <span class="node-key">[2]</span>
       </button>
-      <button class="mem-node" data-idx="2">
+      <button type="button" class="mem-node" data-idx="2">
         <span class="node-hex">0x03</span>
         <span class="node-name">REL_GAMMA</span>
         <span class="node-key">[3]</span>
       </button>
-      <button class="mem-node" data-idx="3">
+      <button type="button" class="mem-node" data-idx="3">
         <span class="node-hex">0x04</span>
         <span class="node-name">REL_DELTA</span>
         <span class="node-key">[4]</span>
       </button>
-      <button class="mem-node" data-idx="4">
+      <button type="button" class="mem-node" data-idx="4">
         <span class="node-hex">0x05</span>
         <span class="node-name">REL_EPSILON</span>
         <span class="node-key">[5]</span>
       </button>
-      <button class="mem-node" data-idx="5">
+      <button type="button" class="mem-node" data-idx="5">
         <span class="node-hex">0x06</span>
         <span class="node-name">REL_ZETA</span>
         <span class="node-key">[6]</span>
@@ -63,8 +64,11 @@
     </div>
 
     <footer class="bottom-bar">
-      <button class="btn-ghost" onclick="window.location.href='index.html'">&lt;- ABORT</button>
-      <button id="v3-start" class="btn-primary">EXEC SYNC_ROUTINE</button>
+      <a href="index.html" class="btn-ghost" style="text-decoration: none;">&lt;- ABORT</a>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" id="v3-start" class="btn-primary">EXEC SYNC_ROUTINE</button>
+        <a href="vault4.html" id="v3-next" class="btn-primary" style="display: none; text-decoration: none;">ENTER VAULT 04 -&gt;</a>
+      </div>
     </footer>
   </main>
 

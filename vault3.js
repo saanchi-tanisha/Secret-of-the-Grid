@@ -140,3 +140,25 @@ startBtn.addEventListener('click', () => {
   stage = 0;
   nextSequence();
 });
+
+function completeVault3() {
+  vault3Done = true;
+  busStateEl.textContent = 'ONLINE';
+  logLine('MEMORY DUMP COMPLETE.', 'text-ok');
+  logLine('CLUE #3 RECOVERED: [ 02 - 05 - 01 - 06 ]', 'text-ok');
+  logLine('VAULT_04 UNLOCKED.', 'text-ok');
+
+    const nextLink = document.getElementById('v3-next');
+  if (nextLink) {
+    nextLink.style.display = 'inline-block';
+  }
+  localStorage.setItem('vault3Clue', '02-05-01-06');
+  localStorage.setItem('vault3_solved', 'true');
+
+  if (startBtn) {
+    startBtn.disabled = false;
+    startBtn.classList.remove('hidden');
+    startBtn.style.display = 'inline-block';
+    startBtn.textContent = 'ENTER VAULT 04 ->';
+  }
+}

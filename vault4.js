@@ -1,104 +1,112 @@
-(()=>{
-    const TOTAL_SWITCHES=6;
+(() => {
+  const TOTAL_SWITCHES = 6;
 
-    let switches=new Array(TOTAL_SWITCHES).fill(false);
-    let moves=0;
-    let solved=false;
-    let soundEnabled=true;
-    let audioCtx=null;
+  let switches = new Array(TOTAL_SWITCHES).fill(false);
+  let moves = 0;
+  let solved = false;
+  let soundEnabled = true;
+  let audioCtx = null;
 
-    const rackE1=document.getElementById("breaker-rack");
-    const moveCountE1=document.getElementById("move-count");
-    const torquePctEl=document.getElementById("torque-pct");
-    const torqueFillEl=document.getElementById("torque-fill");
-    const sysLogEl=document.getElementById("sys-log");
-    const resetBtn=document.getElementById("reset-btn");
-    const solveBanner=document.getElementById("solve-banner");
-    const audioToggleBtn=document.getElementById("audio-toggle");
+  const rackEl = document.getElementById("breaker-rack");
+  const moveCountEl = document.getElementById("move-count");
+  const torquePctEl = document.getElementById("torque-pct");
+  const torqueFillEl = document.getElementById("torque-fill");
+  const sysLogEl = document.getElementById("sys-log");
+  const resetBtn = document.getElementById("reset-btn");
+  const solveBanner = document.getElementById("solve-banner");
+  const audioToggleBtn = document.getElementById("audio-toggle");
 
-    function playRelaySound(isComplete=false){
-        if(!soundEnabled) return;
-        if(!audioCtx){
-            audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-        }
-        const now=audioCtx.currentTime;
-        const osc=audioCtx.createOscillator;
-        const gain=audioCtx.createGain();
+  function playRelaySound(isComplete = false) {
+    if (!soundEnabled) return;
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
 
-        if(isComplete){
-            osc.type="triangle";
-            osc.frequency.setValueAtTime(220,now);
-            osc.frequency.exponentialRampToValueAtTime(650,now+0.35);
-            gain.gain.setValueAtTime(0.18,now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now+0.4);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now+0.4);
-        } else{
-            osc.type="square";
-            osc.frequency.setValueAtTime(115,now);
-            osc.frequency.exponentialRampToValueAtTime(42,now+0.07);
-            gain.gain.setValueAtTime(0.14,now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now+0.08);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now);
-            osc.stop(now+0.08);
-        }
+    if (isComplete) {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.35);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    } else {
+      osc.type = "square";
+      osc.frequency.setValueAtTime(115, now);
+      osc.frequency.exponentialRampToValueAtTime(42, now + 0.07);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    }
+  }
+
+  function appendLog(message, type = "") {
+    if (!sysLogEl) return;
+    const line = document.createElement("div");
+    if (type) line.className = type;
+    const stamp = new Date().toTimeString().split(" ")[0];
+    line.textContent = `[${stamp}] ${message}`;
+    sysLogEl.appendChild(line);
+    sysLogEl.scrollTop = sysLogEl.scrollHeight;
+  }
+
+  function applyToggle(index) {
+    const left = (index - 1 + TOTAL_SWITCHES) % TOTAL_SWITCHES;
+    const right = (index + 1) % TOTAL_SWITCHES;
+    switches[left] = !switches[left];
+    switches[index] = !switches[index];
+    switches[right] = !switches[right];
+  }
+
+  function scrambleSwitches() {
+    switches.fill(true);
+    for (let i = 0; i < 3; i++) {
+      const randIdx = Math.floor(Math.random() * TOTAL_SWITCHES);
+      applyToggle(randIdx);
+    }
+    if (switches.every(Boolean)) {
+      applyToggle(0);
     }
 
-    function appendLog(message, type=""){
-        const line= document.createElement("div");
-        if(type) line.className=type;
-        const stamp= new Date().toTimeString().split(" ")[0];
-        line.textContent= `[${stamp}]${message};`
-        sysLogEl.appendChild(line);
-        sysLogEl.scrollTop=sysLogEl.scrollHeight;
-    }
-    function applyToggle(index){
-        const left=(index-1 + TOTAL_SWITCHES)%TOTAL_SWITCHES;
-        const right=(index+1) % TOTAL_SWITCHES;
-        switches[left]=!switches[left];
-        switches[index]=!switches[index];
-        switches[right]=!switches[right];
-    }
-    function scrambleSwitches(){
-        switches.fill(true);
-        for(let i=0; i<3;i++){
-            const randIdx=Math.floor(Math.random()*TOTAL_SWITCHES);
-            applyToggle(randIdx);
-        }
-        if(switches.every(Boolean)){
-            applyToggle(0);
-        }
-        moves=0;
-        solved=false;
-        solveBanner.classList.add("hidden");
-        appendLog("SWITCHES SCRAMBLED.", "log-warn");
-        render();
-    }
-    function handleBreakerClick(index){
-        if(solved) return;
+    moves = 0;
+    solved = false;
+    if (solveBanner) solveBanner.classList.add("hidden");
+    appendLog("SWITCHES SCRAMBLED.", "log-warn");
+    render();
+  }
 
-        applyToggle(index);
-        moves+=1;
-        playRelaySound(false);
-        appendLog(`SW_0${index + 1} FLIPPED -> NEIGHBORS TOGGLED.`);
+  function handleBreakerClick(index) {
+    if (solved) return;
 
-        if(switches.every(Boolean)){
-            solved=true;
-            playRelaySound(true);
-            localStorage.setItem("vault4_clue","TORQUE-77");
-            localStorage.setItem("vault4_solved","true");
-            solveBanner.classList.remove("hidden");
-            appendLog(`VAULT 4 UNLOCKED IN ${moves} MOVES.`, "log-ok");
-            appendLog("Clue #4 SAVED:[TORQUE-77]","log-ok");
-        }
-        render();
+    applyToggle(index);
+    moves += 1;
+    playRelaySound(false);
+    appendLog(`SW_0${index + 1} FLIPPED -> NEIGHBORS TOGGLED.`);
+
+    if (switches.every(Boolean)) {
+      solved = true;
+      playRelaySound(true);
+      localStorage.setItem("vault4_clue", "TORQUE-77");
+      localStorage.setItem("vault4_solved", "true");
+      if (solveBanner) solveBanner.classList.remove("hidden");
+      appendLog(`VAULT 4 UNLOCKED IN ${moves} MOVES.`, "log-ok");
+      appendLog("CLUE #4 SAVED: [ TORQUE-77 ]", "log-ok");
     }
-    function render() {
-        rackEl.innerHTML = "";
+
+    render();
+  }
+
+  function render() {
+    if (!rackEl) return;
+    rackEl.innerHTML = "";
     let onlineCount = 0;
 
     switches.forEach((isOn, idx) => {
@@ -119,21 +127,25 @@
       rackEl.appendChild(btn);
     });
 
-    moveCountEl.textContent = String(moves).padStart(2, "0");
+    if (moveCountEl) moveCountEl.textContent = String(moves).padStart(2, "0");
     const pct = Math.round((onlineCount / TOTAL_SWITCHES) * 100);
-    torquePctEl.textContent = `${pct}%`;
-    torqueFillEl.style.width = `${pct}%`;
+    if (torquePctEl) torquePctEl.textContent = `${pct}%`;
+    if (torqueFillEl) torqueFillEl.style.width = `${pct}%`;
   }
 
-  resetBtn.addEventListener("click", () => {
-    playRelaySound(false);
-    scrambleSwitches();
-  });
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      playRelaySound(false);
+      scrambleSwitches();
+    });
+  }
 
-  audioToggleBtn.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    audioToggleBtn.textContent = `SFX: ${soundEnabled ? "ON" : "OFF"}`;
-  });
+  if (audioToggleBtn) {
+    audioToggleBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      audioToggleBtn.textContent = `SFX: ${soundEnabled ? "ON" : "OFF"}`;
+    });
+  }
 
   scrambleSwitches();
 })();

@@ -148,29 +148,17 @@ h1 {
   color: var(--amber);
 }
 
-/* Phase 1 4-Clue Grid */
-.clamp-grid {
+/* Phase 1 Clamp Bar */
+.clamp-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr auto;
   gap: 8px;
+  align-items: end;
   background: #040705;
   border: 1px solid var(--phosphor-dim);
   padding: 10px;
   margin-bottom: 12px;
 }
-
-@media (max-width: 540px) {
-  .clamp-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.clamp-submit {
-  grid-column: 1 / -1;
-  text-align: center;
-  margin-top: 2px;
-}
-
 
 @media (max-width: 540px) {
   .clamp-bar {
