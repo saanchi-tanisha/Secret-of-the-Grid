@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vault 5 - The Architect's Legacy</title>
+  <link rel="stylesheet" href="vault5.css" />
+  <link href="https://googleapis.com" rel="stylesheet" />
+</head>
+<body>
+  <main class="workstation">
+    <section class="panel-primary">
+      <header class="panel-header">
+        <div>
+          <div class="tag-amber">STAGE 05 // MASTER VAULT</div>
+          <h1>VAULT 05:LEGACY</h1>
+        </div>
+        <div class="cycle-counter">ALARM: <span id="timerDisplay">01:30</span></div>
+      </header>
+
+      <p class="briefing" id="stepPrompt">
+        &gt; STEP 01: ENTER ALL 4 CLUES FROM VAULTS 1-4 TO UNLOCK THE SAFE DIAL.
+      </p>
+
+      
+      <form id="clampForm" class="clamp-grid" autocomplete="off">
+        <div class="clamp-field">
+          <label for="v1Input">CLUE #1 [VAULT 01]</label>
+          <input type="text" id="v1Input" placeholder="4-DIGIT PIN" required />
+        </div>
+        <div class="clamp-field">
+          <label for="v2Input">CLUE #2 [VAULT 02]</label>
+          <input type="text" id="v2Input" placeholder="KEYWORD" required />
+        </div>
+        <div class="clamp-field">
+          <label for="v3Input">CLUE #3 [VAULT 03]</label>
+          <input type="text" id="v3Input" placeholder="00-00-00-00" required />
+        </div>
+        <div class="clamp-field">
+          <label for="v4Input">CLUE #4 [VAULT 04]</label>
+          <input type="text" id="v4Input" placeholder="CODE-00" required />
+        </div>
+        <button type="submit" id="clampBtn" class="os-btn btn-accent clamp-submit">RELEASE DIAL CLAMP</button>
+      </form>
+
+      
+      <div class="canvas-wrap clamped" id="canvasWrap">
+        <canvas id="safeCanvas" width="440" height="290"></canvas>
+      </div>
+
+      <div class="dial-controls">
+        <button type="button" id="ccwBtn" class="os-btn" disabled>&lt;- LEFT [A]</button>
+        <button type="button" id="latchBtn" class="os-btn btn-accent" disabled>LATCH [ENTER]</button>
+        <button type="button" id="cwBtn" class="os-btn" disabled>RIGHT [D] -&gt;</button>
+      </div>
+
+      <div id="legacyBanner" class="legacy-banner hidden">
+        <div class="legacy-badge">DECRYPTED: MASTER_KEY // 0xARCHITECT</div>
+        <p>
+          Full root control over <strong>The Phantom Cache</strong> granted. All five vaults cleared.
+        </p>
+        <pre id="certPreview" class="cert-box"></pre>
+        <div class="legacy-actions">
+          <button type="button" id="copyCertBtn" class="os-btn btn-accent">COPY CERTIFICATE</button>
+          <button type="button" id="restartBtn" class="os-btn">PLAY AGAIN</button>
+        </div>
+      </div>
+
+      
+      <div id="failBanner" class="fail-banner hidden">
+        <div class="fail-badge">ALARM TRIGGERED // SYSTEM LOCKED</div>
+        <p>Time ran out before all 4 tumblers were latched.</p>
+        <button type="button" id="retryBtn" class="os-btn">RETRY VAULT 5</button>
+      </div>
+    </section>
+
+    <aside class="side-panel">
+      <div class="sub-box">
+        <h2>COMBINATION CLUES</h2>
+        <ul class="clue-notes">
+          <li id="noteClamp" class="active-step"><strong>STEP 01:</strong> Enter all 4 exact clues</li>
+          <li id="note1"><strong>TUMBLER 01 [CW]:</strong> <code>(7 × 3) - 7</code></li>
+          <li id="note2"><strong>TUMBLER 02 [CCW]:</strong> <code>(8 × 8) - 2</code></li>
+          <li id="note3"><strong>TUMBLER 03 [CW]:</strong> <code>(100 ÷ 4) + 10</code></li>
+          <li id="note4"><strong>TUMBLER 04 [CCW]:</strong> <code>(11 × 9) - 11</code></li>
+        </ul>
+      </div>
+
+      <div class="sub-box">
+        <h2>SECURITY LOG</h2>
+        <div id="sysLog" class="sys-log"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="vault5.js"></script>
+</body>
+</html>
